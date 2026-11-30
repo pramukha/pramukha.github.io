@@ -334,6 +334,26 @@ section+section{padding-top:0}
 .impact svg{flex:none;margin-top:3px;color:var(--primary)}
 .plink{display:inline-flex;align-items:center;gap:6px;width:max-content;margin-top:14px;font-size:var(--fs-6);font-weight:600;color:var(--primary)}
 .plink:hover{text-decoration:underline;text-underline-offset:3px}
+.yt{position:relative;display:flex;align-items:flex-end;gap:14px;aspect-ratio:16/9;margin-top:18px;padding:16px;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);color:#fff;
+  background:radial-gradient(circle at 78% 18%,color-mix(in srgb,var(--primary) 55%,transparent),transparent 55%),radial-gradient(circle at 12% 90%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 50%),#0b1020}
+.yt::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.yt-play{position:absolute;left:50%;top:44%;translate:-50% -50%;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;color:#0b1020;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .3s var(--ease);z-index:1}
+.yt-play svg{margin-left:3px}
+.yt:hover .yt-play,.yt:focus-visible .yt-play{transform:scale(1.08)}
+.yt-meta{position:relative;z-index:1;display:grid;gap:4px;line-height:1.3}
+.yt-meta b{font-size:var(--fs-6);font-weight:600}
+.yt-meta span{font-size:11px;opacity:.75}
+.yt-frame{display:block;width:100%;aspect-ratio:16/9;margin-top:18px;border:0;border-radius:var(--radius-sm)}
+/* launch spotlight: latest build with its film, above the project grid */
+.launch{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(24px,4vw,48px);align-items:center;margin-bottom:56px;padding:clamp(16px,2.4vw,24px);border:1px solid var(--border);border-radius:var(--radius);background:var(--s1)}
+.launch-film{margin:0;aspect-ratio:1/1;border-radius:var(--radius-sm);overflow:hidden;background:#080b12;border:1px solid var(--border)}
+.launch-film video{display:block;width:100%;height:100%;object-fit:cover}
+.launch-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+.launch-tag i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.launch h3{font-size:var(--fs-2);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:12px}
+.launch .lead{color:var(--fg-2);font-size:var(--fs-5);line-height:1.6;margin-top:12px}
+.launch .impact{margin-top:18px}
+@media(max-width:820px){.launch{grid-template-columns:1fr}.launch-film{max-width:480px}}
 .pbody .techs{margin-top:auto;padding-top:18px}
 
 /* skills */
@@ -615,6 +635,22 @@ footer{border-top:1px solid var(--border);padding:56px 0 28px;background:var(--b
 <section id="projects">
   <div class="wrap">
     <div class="head rv"><p class="eyebrow"><span class="idx">03</span>Selected Work</p><h2>Featured Projects</h2><p>Production AI systems, cloud platforms and payment infrastructure with measurable impact.</p></div>
+    <article class="launch rv" aria-labelledby="launch-t">
+      <figure class="launch-film">
+        <video controls playsinline preload="none" poster="assets/software-factory-poster.jpg" width="1080" height="1080" aria-label="Software Factory launch film, 72 seconds, with sound">
+          <source src="assets/software-factory.mp4" type="video/mp4">
+          <a href="https://lnkd.in/p/gTgQVkTR">Watch the Software Factory film on LinkedIn</a>
+        </video>
+      </figure>
+      <div>
+        <span class="launch-tag"><i aria-hidden="true"></i>Just launched · Nov 2026</span>
+        <h3 id="launch-t">Software Factory: an AI factory that now builds itself</h3>
+        <p class="lead">Software Factory turns approved tickets into reviewed, released software. Claude Code builds each ticket inside a locked-down Docker sandbox, then the work passes tests and security gates and a fresh-context AI review before a person merges it. Releases roll back automatically when a health check fails, and an NZ Privacy Act 2020 gate and exportable audit pack keep it reviewable.</p>
+        <div class="impact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg><span>From 22 to 30 Nov: 202 PRs merged, 10 releases and 1,700+ automated tests. The factory built 10 of its own PRs; one took a single agent step, 4.5 minutes and $0.24.</span></div>
+        <div class="techs"><span class="tech">Claude Code</span><span class="tech">Docker sandbox</span><span class="tech">GitHub Actions</span><span class="tech">Python 3.13</span><span class="tech">Azure Container Apps</span><span class="tech">Semgrep</span><span class="tech">OWASP ZAP</span><span class="tech">gitleaks</span><span class="tech">SonarQube Cloud</span></div>
+        <a class="plink" href="https://lnkd.in/p/gTgQVkTR" target="_blank" rel="noopener noreferrer">Watch and discuss on LinkedIn<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </article>
     <div class="filters rv" id="filters"></div>
     <div class="pgrid" id="pgrid"></div>
   </div>
@@ -812,10 +848,12 @@ const PROJ=[
  d:"Agentic RAG that predicts contributing factors for NZTA traffic incidents from 150K+ historical cases, with a fine-tuned DeBERTa classifier as verifiable priors and the API exposed to AI agents through MCP.",
  impact:"F1 from 0.42 to 0.63 with label-aware indexing, then a further +5% from fine-tuned classifier priors.",
  link:{u:"https://medium.com/@pramukha",l:"Read the build series on Medium"},
+ video:{id:"8MIgP-N5PcA",t:"Crash Analysis System: Agentic RAG"},
  tech:["FastAPI","LangChain","Azure OpenAI","DeBERTa-v3","fastapi-mcp","text-embedding-3-large","pgvector","PostgreSQL","React","Multi-Agent"]},
 {t:"Multi-Agent AI Customer Service Chatbot — Public Sector",org:"Personal R&amp;D",dt:"2025",cat:"AI / GenAI",
  d:"Production-ready multi-agent chatbot giving residents instant answers via text and voice.",
  impact:"Low-latency multimodal assistant with production-grade observability and security.",
+ video:{id:"v5il340FXkA",t:"govChatAI demo"},
  tech:["LangGraph","RAG","Azure Speech","Faster-Whisper","Redis","pgvector","OpenTelemetry","WebSocket"]},
 {t:"Resorts World Sentosa — Guest Check-in Cloud Platform",org:"Assimilated Technologies",dt:"2019–2020",cat:"Cloud",
  d:"Cloud-native guest check-in platform for kiosk, mobile and admin experiences.",
@@ -976,9 +1014,23 @@ PROJ.forEach((p,i)=>{
     <div class="pbody"><h3>${p.t}</h3><div class="porg">${p.org}</div>
       <p class="pdesc">${p.d}</p>
       <div class="impact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg><span>${p.impact}</span></div>
+      ${p.video?`<a class="yt" href="https://www.youtube.com/watch?v=${p.video.id}" data-yt="${p.video.id}" target="_blank" rel="noopener noreferrer" aria-label="Play video: ${p.video.t}">
+        <span class="yt-play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="yt-meta"><b>${p.video.t}</b><span class="mono">Watch the demo · YouTube</span></span></a>`:''}
       ${p.link?`<a class="plink" href="${p.link.u}" target="_blank" rel="noopener noreferrer">${p.link.l}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`:''}
       <div class="techs">${p.tech.map(t=>`<span class="tech">${t}</span>`).join('')}</div>
     </div></article>`));
+});
+
+// project videos: a plain link until clicked, then a privacy-enhanced YouTube player
+pg.addEventListener('click',e=>{
+  const a=e.target.closest('.yt');if(!a)return;
+  e.preventDefault();
+  const f=document.createElement('iframe');
+  f.className='yt-frame';f.title=a.getAttribute('aria-label').replace('Play video: ','');
+  f.src=`https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+  a.replaceWith(f);f.focus();
 });
 
 // writing
@@ -1130,6 +1182,10 @@ if(film&&!reduce){
     else if(film.src)film.pause();
   }),{rootMargin:'200px 0px'}).observe(film);
 }
+
+// launch film: plays only when asked (it has sound); pause it once it scrolls out of view
+const lfilm=document.querySelector('.launch-film video');
+if(lfilm)new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!lfilm.paused)lfilm.pause()})).observe(lfilm);
 
 // cursor spotlight
 if(!reduce&&matchMedia('(hover:hover)').matches){

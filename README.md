@@ -19,6 +19,8 @@ The whole site is **one self-contained `index.html`**: inline CSS and JS, no bui
 | `assets/about-film.mp4` | 20 s silent loop shown in About in place of the highlights grid (864×1080, H.264, no audio). Made in code; the source and render steps live in `D:\projects\motion-video\PCUB-health-safety\films\github-io`. |
 | `assets/govhack-2025-winner.jpg` | GovHack 2025 winner certificate, shown in the viewer when the award card's "View certificate" is clicked. |
 | `assets/about-film-poster.jpg` | The film's first frame, used as its poster and fallback image. |
+| `assets/software-factory.mp4` | 72 s Software Factory launch film (1080×1080, H.264, with sound), shown in the launch spotlight at the top of Projects. Plays only on click; source in `D:\projects\deeplearning\deepagent-loopengineering\build\film\software-factory-whats-new`. |
+| `assets/software-factory-poster.jpg` | 720×720 poster for the launch film, from the LinkedIn cover image. |
 
 ## First-time setup: connect this folder to GitHub
 
@@ -50,7 +52,7 @@ Most sections are rendered by JS from constants near the top of the single `<scr
 | Const | Renders |
 |---|---|
 | `EXP` | Experience timeline (`role, co, loc, per, now, sum, pts[], tech[]`) |
-| `PROJ` | Featured projects (`t, org, dt, cat, d, impact, tech[]`, optional `link:{u,l}` for a read-more link). Filter buttons come from the unique `cat` values. |
+| `PROJ` | Featured projects (`t, org, dt, cat, d, impact, tech[]`, optional `link:{u,l}` for a read-more link, optional `video:{id,t}` for a YouTube video shown as a click-to-play card). Filter buttons come from the unique `cat` values. |
 | `SKILLS` | Skill groups (`c` category, `i` SVG path markup for the icon, `s[]` skills) |
 | `CERTS` | Certifications & awards (`award:true` gives the amber treatment; optional `u` adds a "View credential" link; optional `img` + `alt` adds a "View certificate" button that opens the image in the `#lightbox` dialog) |
 | `ACH` | The 2×2 highlights grid in About (`n` + `suf` gives an animated counter; `txt` shows a static value instead) |
@@ -94,6 +96,8 @@ Fonts: **Sora** for headings, **Inter** for body text, **JetBrains Mono** for da
 | `#earth`, `#stops` | Career globe at the top of Experience: dotted land (a packed 2° land mask in the script), a pin per entry in `GEO` and an arc per pair in `GEO_ROUTES`. It tours the stops by itself; drag it or pick a stop from the list. |
 | `#wave` | Field of points rolling toward the viewer behind the Contact section. |
 | `.cube` | 3D wireframe cube in the page loader (CSS only). |
+| `.launch`, `.launch-film` | Launch spotlight above the project grid (plain HTML in `#projects`, not a data constant). The film uses native controls, `preload="none"`, and pauses when scrolled out of view. |
+| `.yt`, `.yt-frame` | Project video card: a plain link styled as a play panel; on click it is swapped for a `youtube-nocookie.com` player. |
 | `.film`, `#film` | About film. The video source loads only when About nears the viewport and pauses off-screen. With reduced motion the video never loads and the highlights grid shows instead; otherwise the grid stays in the page, visually hidden, for screen readers and search. |
 
 All 3D is hand-written canvas 2D with its own projection, in the `/* ============== 3D` block near the end of the script: no WebGL and no libraries. One shared frame loop drives every scene, and each scene stops drawing while it is off-screen or the tab is hidden. Colours are read from the design tokens, so both themes work without extra code.
@@ -102,7 +106,7 @@ The `@media (prefers-reduced-motion: reduce)` block at the end of the CSS turns 
 
 ## Constraints to keep
 1. One file: all CSS and JS stay inline.
-2. No new external requests. The only ones today are Google Fonts, `resume.pdf` and the About film in `assets/` (same origin, lazy-loaded).
+2. No new external requests. The only ones today are Google Fonts, `resume.pdf`, the About film and the launch film in `assets/` (same origin; the About film lazy-loads, the launch film loads only on play). Project YouTube videos request nothing until clicked.
 3. Keep the photo embedded (base64) and the favicon inline.
 4. Accessibility: keep the skip link, ARIA labels, visible focus rings, semantic sections and the reduced-motion block.
 5. SEO: keep the OpenGraph and Twitter meta, the JSON-LD `Person` schema and the canonical URL. `og:image` must stay an absolute URL.
@@ -121,6 +125,7 @@ base64 -w0 profile.jpg > photo.b64
 ```
 
 ## Changelog
+- **Nov 2026: Software Factory launch and project videos.** New spotlight at the top of Selected Work with the 72 s launch film, a summary of how the factory works, the 22 to 30 Nov figures (202 PRs, 10 releases, 1,700+ tests, 10 self-built PRs) and a link to the LinkedIn post. Click-to-play YouTube demos on the CAS-Agentic-RAG card ("Crash Analysis System: Agentic RAG") and the Multi-Agent Customer Service Chatbot card (govChatAI).
 - **Nov 2026: certification.** Added Governing AI Agents with Databricks (DeepLearning.AI, Nov 2026) with a link to the credential, and credential links on Loop Engineering with LangChain Deep Agents, Agent Skills with Anthropic, Agentic AI Certification, Building Live Voice Agents with Google's ADK and Build AI Apps with MCP Server. The GovHack 2025 award card opens its certificate in a viewer over the page (`assets/govhack-2025-winner.jpg`, loaded on click). `CERTS` entries can now carry an optional `u` link.
 - **Nov 2026: 3D layer.** Hero agent graph behind the portrait, portrait depth parallax, wireframe solids in the project banners, a draggable skills sphere with a category index that drives the search, a 3D loader cube, and cards that tip up into place on scroll. Then a second pass: a career globe in Experience with the four countries and the routes between them, a point field behind Contact, the hero graph pulling toward the viewer on scroll, and tilt on certification cards and the About film. If `assets/` is not beside the page, About now falls back to the highlights grid in place of an empty frame. Also fixed the doubled border on the skills search box, a stray closing tag in About, and category searches hiding every pill in the matching card. No content or facts changed; still one file with no new requests.
 - **Oct 2026: Medium.** Medium icon in the hero socials. New 04 Writing section listing the CAS-RAG build series (later sections renumbered 05 to 08, Writing added to the navs). The CAS-Agentic-RAG card now states measured results (F1 0.42 to 0.63, then +5% from classifier priors), links to the series and lists DeBERTa-v3, fastapi-mcp and text-embedding-3-large. Three new Inov8 bullets from the posts. "150K+ datasets" now reads "150K+ incident cases" in the bullets, the About highlight and the film.
