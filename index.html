@@ -344,16 +344,19 @@ section+section{padding-top:0}
 .yt-meta b{font-size:var(--fs-6);font-weight:600}
 .yt-meta span{font-size:11px;opacity:.75}
 .yt-frame{display:block;width:100%;aspect-ratio:16/9;margin-top:18px;border:0;border-radius:var(--radius-sm)}
-/* launch spotlight: latest build with its film, above the project grid */
-.launch{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(24px,4vw,48px);align-items:center;margin-bottom:56px;padding:clamp(16px,2.4vw,24px);border:1px solid var(--border);border-radius:var(--radius);background:var(--s1)}
-.launch-film{margin:0;aspect-ratio:1/1;border-radius:var(--radius-sm);overflow:hidden;background:#080b12;border:1px solid var(--border)}
-.launch-film video{display:block;width:100%;height:100%;object-fit:cover}
+/* launch spotlight: latest Software Factory film, full width above the story */
+.launch{display:grid;gap:clamp(20px,3vw,32px);margin-bottom:56px;padding:clamp(16px,2.4vw,24px);border:1px solid var(--border);border-radius:var(--radius);background:var(--s1)}
+.launch-film{margin:0;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;background:#080b12;border:1px solid var(--border)}
+.launch-film video{display:block;width:100%;height:100%;object-fit:contain}
 .launch-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
 .launch-tag i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.launch-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;padding:0 clamp(0px,1vw,8px)}
 .launch h3{font-size:var(--fs-2);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:12px}
 .launch .lead{color:var(--fg-2);font-size:var(--fs-5);line-height:1.6;margin-top:12px}
-.launch .impact{margin-top:18px}
-@media(max-width:820px){.launch{grid-template-columns:1fr}.launch-film{max-width:480px}}
+.launch .impact{margin-top:0}
+.launch .impact+.impact{margin-top:12px}
+.launch-links{display:flex;flex-wrap:wrap;gap:4px 24px}
+@media(max-width:820px){.launch-body{grid-template-columns:1fr}}
 .pbody .techs{margin-top:auto;padding-top:18px}
 
 /* skills */
@@ -637,18 +640,27 @@ footer{border-top:1px solid var(--border);padding:56px 0 28px;background:var(--b
     <div class="head rv"><p class="eyebrow"><span class="idx">03</span>Selected Work</p><h2>Featured Projects</h2><p>Production AI systems, cloud platforms and payment infrastructure with measurable impact.</p></div>
     <article class="launch rv" aria-labelledby="launch-t">
       <figure class="launch-film">
-        <video controls playsinline preload="none" poster="assets/software-factory-poster.jpg" width="1080" height="1080" aria-label="Software Factory launch film, 72 seconds, with sound">
-          <source src="assets/software-factory.mp4" type="video/mp4">
-          <a href="https://lnkd.in/p/gTgQVkTR">Watch the Software Factory film on LinkedIn</a>
+        <video controls playsinline preload="none" poster="assets/software-factory-business-poster.jpg" width="1920" height="1080" aria-label="Software Factory business case film, 2 minutes 45 seconds, with sound and subtitles">
+          <source src="assets/software-factory-business.mp4" type="video/mp4">
+          <a href="https://lnkd.in/p/gQ2BmVWn">Watch the Software Factory film on LinkedIn</a>
         </video>
       </figure>
-      <div>
-        <span class="launch-tag"><i aria-hidden="true"></i>Just launched · Nov 2026</span>
-        <h3 id="launch-t">Software Factory: an AI factory that now builds itself</h3>
-        <p class="lead">Software Factory turns approved tickets into reviewed, released software. Claude Code builds each ticket inside a locked-down Docker sandbox, then the work passes tests and security gates and a fresh-context AI review before a person merges it. Releases roll back automatically when a health check fails, and an NZ Privacy Act 2020 gate and exportable audit pack keep it reviewable.</p>
-        <div class="impact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg><span>From 22 to 30 Nov: 202 PRs merged, 10 releases and 1,700+ automated tests. The factory built 10 of its own PRs; one took a single agent step, 4.5 minutes and $0.24.</span></div>
-        <div class="techs"><span class="tech">Claude Code</span><span class="tech">Docker sandbox</span><span class="tech">GitHub Actions</span><span class="tech">Python 3.13</span><span class="tech">Azure Container Apps</span><span class="tech">Semgrep</span><span class="tech">OWASP ZAP</span><span class="tech">gitleaks</span><span class="tech">SonarQube Cloud</span></div>
-        <a class="plink" href="https://lnkd.in/p/gTgQVkTR" target="_blank" rel="noopener noreferrer">Watch and discuss on LinkedIn<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <div class="launch-body">
+        <div>
+          <span class="launch-tag"><i aria-hidden="true"></i>Latest update · Dec 2026</span>
+          <h3 id="launch-t">Software Factory: what it actually saves</h3>
+          <p class="lead">One small change passes through many hands: the ticket, setup, code, tests, security scans, review, build, staging, release and status updates. By our estimate that is about 11 hours of people's time, and each handoff adds a delay that cascades. The factory sets up, writes, tests and scans the change back to back in one run, so people step in only for the decisions: what to build, what to merge and what reaches production.</p>
+        </div>
+        <div>
+          <div class="impact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg><span>Our estimate: from about 11 hours down to just over 1. One Jira ticket ran end to end in 1 min 35 s for about 10 cents of model cost.</span></div>
+          <div class="impact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Requests start in Jira, are mirrored to GitHub, approved by a person and posted back to the ticket. Proven live, end to end.</span></div>
+          <div class="impact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>277 pull requests merged and 19 releases in its first 16 days.</span></div>
+          <div class="techs"><span class="tech">Claude Code</span><span class="tech">Jira</span><span class="tech">GitHub Actions</span><span class="tech">Docker sandbox</span><span class="tech">Python 3.13</span><span class="tech">Azure Container Apps</span><span class="tech">Semgrep</span><span class="tech">OWASP ZAP</span><span class="tech">SonarQube Cloud</span></div>
+          <div class="launch-links">
+            <a class="plink" href="https://lnkd.in/p/gQ2BmVWn" target="_blank" rel="noopener noreferrer">Watch and discuss on LinkedIn<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="plink" href="https://lnkd.in/p/gTgQVkTR" target="_blank" rel="noopener noreferrer">The launch post, Nov 2026<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
       </div>
     </article>
     <div class="filters rv" id="filters"></div>

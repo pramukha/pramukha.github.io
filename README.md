@@ -19,8 +19,8 @@ The whole site is **one self-contained `index.html`**: inline CSS and JS, no bui
 | `assets/about-film.mp4` | 20 s silent loop shown in About in place of the highlights grid (864×1080, H.264, no audio). Made in code; the source and render steps live in `D:\projects\motion-video\PCUB-health-safety\films\github-io`. |
 | `assets/govhack-2025-winner.jpg` | GovHack 2025 winner certificate, shown in the viewer when the award card's "View certificate" is clicked. |
 | `assets/about-film-poster.jpg` | The film's first frame, used as its poster and fallback image. |
-| `assets/software-factory.mp4` | 72 s Software Factory launch film (1080×1080, H.264, with sound), shown in the launch spotlight at the top of Projects. Plays only on click; source in `D:\projects\deeplearning\deepagent-loopengineering\build\film\software-factory-whats-new`. |
-| `assets/software-factory-poster.jpg` | 720×720 poster for the launch film, from the LinkedIn cover image. |
+| `assets/software-factory-business.mp4` | 2 min 45 s Software Factory business-case film (1920×1080, H.264, with sound, subtitles burned in), shown full width in the launch spotlight at the top of Projects. Plays only on click; source in `D:\projects\deeplearning\deepagent-loopengineering\linkedin\software-factory\2026-12-08-business-case`. |
+| `assets/software-factory-business-poster.jpg` | 1280×720 poster for that film, from the LinkedIn cover image (a real GitHub screen). |
 
 ## First-time setup: connect this folder to GitHub
 
@@ -96,7 +96,7 @@ Fonts: **Sora** for headings, **Inter** for body text, **JetBrains Mono** for da
 | `#earth`, `#stops` | Career globe at the top of Experience: dotted land (a packed 2° land mask in the script), a pin per entry in `GEO` and an arc per pair in `GEO_ROUTES`. It tours the stops by itself; drag it or pick a stop from the list. |
 | `#wave` | Field of points rolling toward the viewer behind the Contact section. |
 | `.cube` | 3D wireframe cube in the page loader (CSS only). |
-| `.launch`, `.launch-film` | Launch spotlight above the project grid (plain HTML in `#projects`, not a data constant). The film uses native controls, `preload="none"`, and pauses when scrolled out of view. |
+| `.launch`, `.launch-film`, `.launch-body` | Launch spotlight above the project grid (plain HTML in `#projects`, not a data constant): a full-width 16:9 film over a two-column story that stacks on phones. The film uses native controls, `preload="none"`, and pauses when scrolled out of view. |
 | `.yt`, `.yt-frame` | Project video card: a plain link styled as a play panel; on click it is swapped for a `youtube-nocookie.com` player. |
 | `.film`, `#film` | About film. The video source loads only when About nears the viewport and pauses off-screen. With reduced motion the video never loads and the highlights grid shows instead; otherwise the grid stays in the page, visually hidden, for screen readers and search. |
 
@@ -125,6 +125,7 @@ base64 -w0 profile.jpg > photo.b64
 ```
 
 ## Changelog
+- **Dec 2026: Software Factory business case.** The spotlight now shows the 2 min 45 s business-case film from the 8 Dec LinkedIn post, full width, with the story rewritten around what the factory saves (about 11 hours to just over 1 by our estimate), the live Jira loop and the first 16 days (277 PRs, 19 releases). Links to the new post and the Nov launch post; the old square launch film was removed.
 - **Nov 2026: Software Factory launch and project videos.** New spotlight at the top of Selected Work with the 72 s launch film, a summary of how the factory works, the 22 to 30 Nov figures (202 PRs, 10 releases, 1,700+ tests, 10 self-built PRs) and a link to the LinkedIn post. Click-to-play YouTube demos on the CAS-Agentic-RAG card ("Crash Analysis System: Agentic RAG") and the Multi-Agent Customer Service Chatbot card (govChatAI).
 - **Nov 2026: certification.** Added Governing AI Agents with Databricks (DeepLearning.AI, Nov 2026) with a link to the credential, and credential links on Loop Engineering with LangChain Deep Agents, Agent Skills with Anthropic, Agentic AI Certification, Building Live Voice Agents with Google's ADK and Build AI Apps with MCP Server. The GovHack 2025 award card opens its certificate in a viewer over the page (`assets/govhack-2025-winner.jpg`, loaded on click). `CERTS` entries can now carry an optional `u` link.
 - **Nov 2026: 3D layer.** Hero agent graph behind the portrait, portrait depth parallax, wireframe solids in the project banners, a draggable skills sphere with a category index that drives the search, a 3D loader cube, and cards that tip up into place on scroll. Then a second pass: a career globe in Experience with the four countries and the routes between them, a point field behind Contact, the hero graph pulling toward the viewer on scroll, and tilt on certification cards and the About film. If `assets/` is not beside the page, About now falls back to the highlights grid in place of an empty frame. Also fixed the doubled border on the skills search box, a stray closing tag in About, and category searches hiding every pill in the matching card. No content or facts changed; still one file with no new requests.
