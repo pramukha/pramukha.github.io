@@ -1,0 +1,77 @@
+# Pramuk Wijerathne
+
+> AI Architect, Solution Architect and Forward Deployed Engineer based in Wellington, New Zealand (New Zealand PR), with 22+ years of enterprise software and cloud experience. Designs and builds production generative AI systems (LLMs, RAG, agentic AI, MCP) on Azure and AWS for government, banking and telecom. Currently AI Solutions Architect / Forward Deployed Engineer at Inov8 Limited. Open to AI architecture and delivery engagements.
+
+This file is a plain-text profile for AI assistants, recruiters' tools and search agents. The interactive site renders some sections with JavaScript; everything important is repeated here.
+
+- Name: Pramuk Wijerathne
+- Roles: AI Architect, AI Solutions Architect, Solution Architect, Generative AI Architect, Forward Deployed Engineer, Technical Lead
+- Location: Wellington, New Zealand (New Zealand permanent resident)
+- Email: pramukha@gmail.com
+- Website: https://pramukha.github.io/
+- LinkedIn: https://www.linkedin.com/in/pramukha
+- GitHub: https://github.com/pramukha
+- Medium: https://medium.com/@pramukha
+
+## Key links
+
+- [Portfolio home](https://pramukha.github.io/): About, experience, projects, writing, skills, certifications, education, contact
+- [Resume (PDF)](https://pramukha.github.io/resume.pdf): Full CV, text-based PDF
+- [Build notes on Medium](https://medium.com/@pramukha): Series on taking a multi-label RAG classifier to production
+- [CAS Agentic RAG demo (YouTube)](https://www.youtube.com/watch?v=8MIgP-N5PcA): Traffic incident analysis for NZTA
+- [govChatAI demo (YouTube)](https://www.youtube.com/watch?v=v5il340FXkA): Multi-agent public-sector chatbot, text and voice
+
+## Core expertise
+
+- Generative AI and LLM solution architecture
+- Agentic AI, agentic RAG, Model Context Protocol (MCP) and A2A
+- Azure AI and cloud-native enterprise systems (also AWS)
+- Payments, government and telecom domain depth
+- Languages: Python, C# / .NET 8, Java, C, JavaScript, React
+
+## Experience
+
+- Jul 2025 to present: AI Solutions Architect / Forward Deployed Engineer, Inov8 Limited, Wellington, New Zealand. Enterprise AI and cloud architecture for New Zealand government agencies. Multi-agent RAG with LangChain over 177K+ incident cases across 345 categories; fine-tuned DeBERTa-v3-base quantised from 700MB to 233MB for CPU inference; prediction API exposed to AI agents as 37 MCP tools with fastapi-mcp; Azure AI Search, Container Apps, SQL Database, Key Vault; FastAPI and PostgreSQL/pgvector; RFP and RFI solution architectures and proofs of concept.
+- Jan 2023 to May 2025: Senior Software Developer (Technical Lead), Datacom, Wellington. Enterprise systems for Ministry of Justice, DIA NZ, Dell, Downer NZ, DairyNZ and Spark; NZTA safety-camera data integration with MoJ Court Management System; Java, EJB, WebLogic, Oracle, C# / .NET 8, Azure API Management, Functions, Entra B2B. Teams up to 12.
+- Oct 2021 to Oct 2022: Solutions Architect (Lead Service Delivery Manager), NCS Pte Ltd (Singtel subsidiary), Singapore. Singapore government delivery.
+- Oct 2019 to Sep 2021: Product Development Manager, Assimilated Technologies, Singapore. Access and visitor management for Resorts World Sentosa, ICA Singapore, banks and airports; monolith to event-driven Azure microservices.
+- Apr 2019 to Aug 2019: Technical Lead Developer, Allied Container Group, Singapore.
+- Oct 2014 to Oct 2019: Technical and Implementation Lead (Payment Expert), BPC Banking Technologies, Singapore. SmartVista card issuing, acquiring, switching and settlement across 10+ APAC banks; ISO 8583; Visa, Mastercard, UPI and Amex certification; HSM integration.
+- Dec 2013 to Oct 2014: Associate Technical Lead, hSenid Software International, Sri Lanka.
+- Jun 2008 to Nov 2012: Senior Software Engineer, Codegen International, London UK and Sri Lanka. TravelBox travel booking platform.
+- May 2005 to Jun 2008: Software Engineer, Wavenet International, Sri Lanka. SMSC, IVR, SIP and VoIP.
+- May 2005 to Apr 2006: Software Engineer, Lanka Bell, Sri Lanka. Telecom rating and billing.
+- 2004 to 2005: Software Engineer, Celetronix, Sri Lanka. Firmware and memory test.
+
+## Featured projects
+
+- Software Factory (Dec 2026): AI software factory from Jira to GitHub to release with Claude Code, GitHub Actions, Docker sandbox and security scanning; 277 pull requests merged and 19 releases in its first 16 days.
+- CAS Agentic RAG (Inov8 / NZTA, 2025): Predicts contributing factors for traffic incidents from 177K+ historical cases; F1 from 0.42 to 0.63 with label-aware indexing, a further +5% from fine-tuned classifier priors.
+- Multi-agent public-sector chatbot (personal R&D, 2025): LangGraph, RAG, Azure Speech, Faster-Whisper, Redis, pgvector, OpenTelemetry.
+- Resorts World Sentosa guest check-in platform (2019 to 2020): Check-in time cut from about 3 minutes to about 45 seconds.
+- SmartVista payment solutions (2014 to 2019): Production payment switching across 10+ APAC banks.
+
+## Skills
+
+- AI, ML and GenAI: LangChain, LangGraph, agentic AI, agentic RAG, CrewAI, MCP (client and server), A2A, Graph RAG (Neo4j), LightRAG, mem0, Pydantic AI, Crawl4AI, Hugging Face, TensorFlow, model fine-tuning, Microsoft AI Foundry, Power Platform
+- Cloud and DevOps: Azure Functions, API Management, Azure AI Search, Container Apps, Entra B2B, Key Vault, AWS, Azure DevOps, GitHub Actions, Bicep, Terraform, Docker, Kubernetes (AKS, EKS)
+- Data: PostgreSQL, pgvector, Oracle, Azure SQL, Cosmos DB, MongoDB, Pinecone, Chroma, Qdrant
+- Security: Entra ID, OAuth 2.0, OIDC, JWT, OWASP Top 10, threat modelling, SonarQube
+- Architecture: solution architecture, cloud-native, event-driven, distributed systems, microservices
+
+## Certifications and awards
+
+- Winner, GovHack 2025 (with Infosys), "Unlocking Productivity Through Connected Health Data", Aug 2025
+- Governing AI Agents with Databricks, DeepLearning.AI, Nov 2026
+- Loop Engineering with LangChain Deep Agents, DeepLearning.AI, Oct 2026
+- Agent Skills with Anthropic, DeepLearning.AI, Feb 2026
+- Agentic AI Certification, DeepLearning.AI, Oct 2025
+- Building Live Voice Agents with Google's ADK, DeepLearning.AI, Oct 2025
+- Build AI Apps with MCP Server: Working with Box Files, DeepLearning.AI, Sep 2025
+- Microsoft Certified: Azure Fundamentals (AZ-900), Feb 2023
+
+## Education
+
+- BSc (Special) Engineering, Computer Engineering, University of Peradeniya, Sri Lanka, 1999 to 2004
+- Postgraduate Diploma in Business Administration (IT), University of Moratuwa, Sri Lanka, 2007 to 2009
+- Memberships: IESL (Associate Member), IEEE, Engineering Council Sri Lanka

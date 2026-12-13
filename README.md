@@ -14,7 +14,10 @@ The whole site is **one self-contained `index.html`**: inline CSS and JS, no bui
 |---|---|
 | `index.html` | The entire site. The hero photo is embedded in it as a base64 data URI, and the favicon is an inline SVG. |
 | `og-image.jpg` | 1200×630 social preview image (`og:image` / `twitter:image`). |
-| `profile.jpg` | 680×680 source photo. The site doesn't load it; it's kept as the original for re-embedding. |
+| `profile.jpg` | 680×680 source photo. The page doesn't load it; it's the original for re-embedding and the `image` in the JSON-LD. |
+| `robots.txt` | Allows all crawlers, names the AI search and assistant bots explicitly, points to the sitemap. |
+| `sitemap.xml` | Home page, `resume.pdf` and `llms.txt`. Bump `lastmod` when content changes. |
+| `llms.txt` | Plain-text profile for AI agents and recruiter tools: summary, links, experience, projects, skills, certifications, education. Linked from `<head>`. Keep it in step with the data constants. |
 | `resume.pdf` | Linked from the hero "Download Resume" button. |
 | `assets/about-film.mp4` | 20 s silent loop shown in About in place of the highlights grid (864×1080, H.264, no audio). Made in code; the source and render steps live in `D:\projects\motion-video\PCUB-health-safety\films\github-io`. |
 | `assets/govhack-2025-winner.jpg` | GovHack 2025 winner certificate, shown in the viewer when the award card's "View certificate" is clicked. |
@@ -64,6 +67,11 @@ Most sections are rendered by JS from constants near the top of the single `<scr
 
 The hero, About paragraphs, affiliations and contact details are plain HTML in `<main>`.
 
+### Plain-HTML copy for crawlers and AI agents
+Most AI crawlers and recruiter tools read the raw HTML and do not run JavaScript, so the JS-rendered sections would look empty to them. Each one therefore ships a plain-HTML copy beside its container: `<div class="pre" data-pre="KEY">` for `ach`, `exp`, `proj`, `posts`, `skills`, `certs` and `edu`. A one-line script in `<head>` adds `js` to `<html>`, which hides the copies, and the render script removes them before drawing the real UI, so visitors never see them. Without JS they show as simple readable text, and `.rv` content is shown too.
+
+The copies are generated from the data by `PRE` in the render block, so there is one source of truth. **After editing a data constant:** open the page on localhost or from disk; the console warns for each copy that is out of date. Run `copy(prerender('exp'))` (or the key it names) in DevTools and paste the result over that block's contents.
+
 ### Design tokens (top of `<style>`)
 Light values live on `:root` and dark values on `[data-theme="dark"]`. Dark is the default, and the toggle saves the choice to `localStorage`.
 
@@ -90,7 +98,7 @@ Fonts: **Sora** for headings, **Inter** for body text, **JetBrains Mono** for da
 | `.marq` | Marquee (pauses on hover) |
 | `#prog` | Scroll progress bar |
 | `#scene` | Hero 3D agent graph: a core, an agent shell and a tool/data shell with messages travelling the edges. Follows the pointer, fades as you scroll past the hero, and centres itself on the portrait. |
-| `.photo-wrap` (`--rx`, `--ry`) | Portrait parallax: the frame, photo and "20+" chip sit at different depths and tilt with the pointer. |
+| `.photo-wrap` (`--rx`, `--ry`) | Portrait parallax: the frame, photo and "22+" chip sit at different depths and tilt with the pointer. |
 | `canvas.solid` | A small rotating wireframe solid in each project banner, picked from the card's `cat` (AI: agent graph or nested solids, Cloud: stacked layers, Payments: gimbal rings). Spins faster on hover. |
 | `#globe`, `#cats` | Skills sphere built from the first three skills of each `SKILLS` group. Drag to turn it; clicking a skill, or a category in the index beside it, fills the search box. Click again to clear. |
 | `#earth`, `#stops` | Career globe at the top of Experience: dotted land (a packed 2° land mask in the script), a pin per entry in `GEO` and an arc per pair in `GEO_ROUTES`. It tours the stops by itself; drag it or pick a stop from the list. |
@@ -109,7 +117,8 @@ The `@media (prefers-reduced-motion: reduce)` block at the end of the CSS turns 
 2. No new external requests. The only ones today are Google Fonts, `resume.pdf`, the About film and the launch film in `assets/` (same origin; the About film lazy-loads, the launch film loads only on play). Project YouTube videos request nothing until clicked.
 3. Keep the photo embedded (base64) and the favicon inline.
 4. Accessibility: keep the skip link, ARIA labels, visible focus rings, semantic sections and the reduced-motion block.
-5. SEO: keep the OpenGraph and Twitter meta, the JSON-LD `Person` schema and the canonical URL. `og:image` must stay an absolute URL.
+5. SEO: keep the OpenGraph and Twitter meta, the JSON-LD graph (`WebSite`, `ProfilePage`, `Person` with employer, occupation, credentials and award), the robots meta and the canonical URL. `og:image` must stay an absolute URL. Update the JSON-LD `hasCredential` list and `dateModified` when certifications change.
+7. Agent readability: keep the `.pre` plain-HTML copies in step with the data (see below).
 6. Facts (roles, dates, companies, certifications) come from the CV. Wording can be polished, but facts change only on purpose.
 
 ### Replacing the hero photo
@@ -125,6 +134,8 @@ base64 -w0 profile.jpg > photo.b64
 ```
 
 ## Changelog
+- **Dec 2026: agent and search readability.** Plain-HTML copies of experience, projects, writing, skills, certifications, education and the About highlights, so crawlers and AI agents that skip JavaScript can read the whole career (visitors see no change). JSON-LD upgraded from `Person` to a `WebSite` + `ProfilePage` + `Person` graph with employer, occupation, credentials, award, memberships and photo. Added a robots meta, a `<head>` link to `llms.txt`, and new `robots.txt`, `sitemap.xml` and `llms.txt` files. Without JS, scroll-reveal content now shows instead of staying transparent.
+- **Dec 2026: figures aligned with `resume.pdf`.** 22+ years (was 20+) and, for CAS, 177K+ incident cases across 345 categories (was 150K+ and 350+), in the hero, About highlights, Experience, Projects, meta tags, JSON-LD, `llms.txt` and the `og-image.jpg` share card.
 - **Dec 2026: Software Factory business case.** The spotlight now shows the 2 min 45 s business-case film from the 8 Dec LinkedIn post, full width, with the story rewritten around what the factory saves (about 11 hours to just over 1 by our estimate), the live Jira loop and the first 16 days (277 PRs, 19 releases). Links to the new post and the Nov launch post; the old square launch film was removed.
 - **Nov 2026: Software Factory launch and project videos.** New spotlight at the top of Selected Work with the 72 s launch film, a summary of how the factory works, the 22 to 30 Nov figures (202 PRs, 10 releases, 1,700+ tests, 10 self-built PRs) and a link to the LinkedIn post. Click-to-play YouTube demos on the CAS-Agentic-RAG card ("Crash Analysis System: Agentic RAG") and the Multi-Agent Customer Service Chatbot card (govChatAI).
 - **Nov 2026: certification.** Added Governing AI Agents with Databricks (DeepLearning.AI, Nov 2026) with a link to the credential, and credential links on Loop Engineering with LangChain Deep Agents, Agent Skills with Anthropic, Agentic AI Certification, Building Live Voice Agents with Google's ADK and Build AI Apps with MCP Server. The GovHack 2025 award card opens its certificate in a viewer over the page (`assets/govhack-2025-winner.jpg`, loaded on click). `CERTS` entries can now carry an optional `u` link.
