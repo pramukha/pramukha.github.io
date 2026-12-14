@@ -18,7 +18,7 @@ This file is a plain-text profile for AI assistants, recruiters' tools and searc
 - [Portfolio home](https://pramukha.github.io/): About, experience, projects, writing, skills, certifications, education, contact
 - [Resume (PDF)](https://pramukha.github.io/resume.pdf): Full CV, text-based PDF
 - [Build notes on Medium](https://medium.com/@pramukha): Series on taking a multi-label RAG classifier to production
-- [CAS Agentic RAG demo (YouTube)](https://www.youtube.com/watch?v=8MIgP-N5PcA): Traffic incident analysis for NZTA
+- [CAS Agentic RAG demo (YouTube)](https://www.youtube.com/watch?v=1O96QONie74): Traffic incident analysis for NZTA
 - [govChatAI demo (YouTube)](https://www.youtube.com/watch?v=v5il340FXkA): Multi-agent public-sector chatbot, text and voice
 
 ## Core expertise

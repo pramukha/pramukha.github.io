@@ -134,6 +134,7 @@ base64 -w0 profile.jpg > photo.b64
 ```
 
 ## Changelog
+- **Dec 2026: new CAS demo video.** The CAS-Agentic-RAG project card, its plain-HTML copy and `llms.txt` now link to the live demo at https://youtu.be/1O96QONie74 (was 8MIgP-N5PcA).
 - **Dec 2026: agent and search readability.** Plain-HTML copies of experience, projects, writing, skills, certifications, education and the About highlights, so crawlers and AI agents that skip JavaScript can read the whole career (visitors see no change). JSON-LD upgraded from `Person` to a `WebSite` + `ProfilePage` + `Person` graph with employer, occupation, credentials, award, memberships and photo. Added a robots meta, a `<head>` link to `llms.txt`, and new `robots.txt`, `sitemap.xml` and `llms.txt` files. Without JS, scroll-reveal content now shows instead of staying transparent.
 - **Dec 2026: figures aligned with `resume.pdf`.** 22+ years (was 20+) and, for CAS, 177K+ incident cases across 345 categories (was 150K+ and 350+), in the hero, About highlights, Experience, Projects, meta tags, JSON-LD, `llms.txt` and the `og-image.jpg` share card.
 - **Dec 2026: Software Factory business case.** The spotlight now shows the 2 min 45 s business-case film from the 8 Dec LinkedIn post, full width, with the story rewritten around what the factory saves (about 11 hours to just over 1 by our estimate), the live Jira loop and the first 16 days (277 PRs, 19 releases). Links to the new post and the Nov launch post; the old square launch film was removed.
